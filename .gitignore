@@ -1,0 +1,13 @@
+﻿# Environment secrets
+.env
+*.env
+
+# Backend build & IDE
+backend/target/
+*.class
+.idea/
+.vscode/
+
+# Frontend dependencies & build
+frontend/node_modules/
+frontend/dist/
