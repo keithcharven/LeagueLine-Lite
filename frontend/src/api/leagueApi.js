@@ -5,6 +5,11 @@ export async function loginUser(credentials) {
   return data;
 }
 
+export async function registerUser(payload) {
+  const { data } = await apiClient.post('/auth/register', payload);
+  return data;
+}
+
 export async function fetchLeagues(signal) {
   const { data } = await apiClient.get('/leagues', { signal });
   return data;
