@@ -8,7 +8,7 @@ const INITIAL_FORM = {
   game: 'Mobile Legends: Bang Bang',
   status: 'OPEN',
   maxTeams: 8,
-  prizePool: 'PHP 15,000',
+  prizePool: '15,000',
   startDate: '2026-12-20',
   description: '',
 };
@@ -37,7 +37,7 @@ export default function LeagueFormPage() {
           game: data.game || 'Mobile Legends: Bang Bang',
           status: data.status || 'OPEN',
           maxTeams: data.maxTeams ?? 8,
-          prizePool: data.prizePool || '',
+          prizePool: (data.prizePool || '').replace(/^PHP\s*/i, ''),
           startDate: data.startDate || '',
           description: data.description || '',
         });
@@ -64,9 +64,11 @@ export default function LeagueFormPage() {
     setError(null);
     setFieldErrors({});
 
+    const amount = form.prizePool.trim().replace(/^PHP\s*/i, '');
     const payload = {
       ...form,
       maxTeams: form.maxTeams === '' ? null : Number(form.maxTeams),
+      prizePool: amount ? `PHP ${amount}` : '',
     };
 
     try {
@@ -177,13 +179,18 @@ export default function LeagueFormPage() {
               <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-300">
                 Prize Pool
               </label>
-              <input
-                name="prizePool"
-                value={form.prizePool}
-                onChange={handleChange}
-                placeholder="PHP 20,000"
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
-              />
+              <div className="flex items-center overflow-hidden rounded-lg border border-slate-700 bg-slate-950 focus-within:border-blue-500">
+                <span className="select-none border-r border-slate-800 bg-slate-900 px-3 py-2 text-sm font-semibold text-blue-400">
+                  PHP
+                </span>
+                <input
+                  name="prizePool"
+                  value={form.prizePool}
+                  onChange={handleChange}
+                  placeholder="20,000"
+                  className="w-full bg-transparent px-3 py-2 text-sm text-white focus:outline-none"
+                />
+              </div>
               {fieldErrors.prizePool && <p className="mt-1 text-xs text-rose-400">{fieldErrors.prizePool}</p>}
             </div>
 

@@ -1,7 +1,14 @@
 package com.leaguelinelite.backend.model;
 
-import jakarta.persistence.*;
 import java.time.OffsetDateTime;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "teams")
@@ -22,6 +29,9 @@ public class Team {
 
     @Column(name = "captain_name", nullable = false, length = 100)
     private String captainName;
+
+    @Column(nullable = false, length = 20)
+    private String status = "PENDING";
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private OffsetDateTime createdAt;
@@ -49,6 +59,9 @@ public class Team {
 
     public String getCaptainName() { return captainName; }
     public void setCaptainName(String captainName) { this.captainName = captainName; }
+
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
 
     public OffsetDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(OffsetDateTime createdAt) { this.createdAt = createdAt; }

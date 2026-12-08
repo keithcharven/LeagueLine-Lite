@@ -42,3 +42,14 @@ export async function registerTeam(leagueId, payload) {
 export async function deleteTeam(teamId) {
   await apiClient.delete(`/teams/${teamId}`);
 }
+
+
+export async function approveTeam(teamId) {
+  const { data } = await apiClient.patch(`/teams/${teamId}/approve`);
+  return data;
+}
+
+export async function rejectTeam(teamId) {
+  const { data } = await apiClient.patch(`/teams/${teamId}/reject`);
+  return data;
+}

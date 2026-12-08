@@ -1,5 +1,15 @@
 package com.leaguelinelite.backend.controller;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+
 import com.leaguelinelite.backend.dto.TeamRequest;
 import com.leaguelinelite.backend.dto.TeamResponse;
 import com.leaguelinelite.backend.exception.BadRequestException;
@@ -8,9 +18,8 @@ import com.leaguelinelite.backend.model.League;
 import com.leaguelinelite.backend.model.Team;
 import com.leaguelinelite.backend.repository.LeagueRepository;
 import com.leaguelinelite.backend.repository.TeamRepository;
+
 import jakarta.validation.Valid;
-import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api")
@@ -34,8 +43,7 @@ public class TeamController {
             throw new BadRequestException("Registration is closed for this league (status: " + league.getStatus() + ").");
         }
 
-        long currentTeams = teamRepository.countByLeagueId(leagueId);
-        if (currentTeams >= league.getMaxTeams()) {
+        if (teamRepository.countByLeagueIdAndStatus(leagueId, "APPROVED") >= league.getMaxTeams()) {
             throw new BadRequestException("This league has reached its maximum capacity of " + league.getMaxTeams() + " teams.");
         }
 
@@ -53,12 +61,36 @@ public class TeamController {
         return TeamResponse.from(teamRepository.save(team));
     }
 
+    @PatchMapping("/teams/{teamId}/approve")
+    public TeamResponse approveTeam(@PathVariable Long teamId) {
+        Team team = findTeam(teamId);
+        League league = leagueRepository.findById(team.getLeagueId())
+                .orElseThrow(() -> new ResourceNotFoundException("League was not found."));
+
+        if (!"APPROVED".equals(team.getStatus())
+                && teamRepository.countByLeagueIdAndStatus(league.getId(), "APPROVED") >= league.getMaxTeams()) {
+            throw new BadRequestException("This league has reached its maximum capacity of " + league.getMaxTeams() + " teams.");
+        }
+
+        team.setStatus("APPROVED");
+        return TeamResponse.from(teamRepository.save(team));
+    }
+
+    @PatchMapping("/teams/{teamId}/reject")
+    public TeamResponse rejectTeam(@PathVariable Long teamId) {
+        Team team = findTeam(teamId);
+        team.setStatus("REJECTED");
+        return TeamResponse.from(teamRepository.save(team));
+    }
+
     @DeleteMapping("/teams/{teamId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void removeTeam(@PathVariable Long teamId) {
-        if (!teamRepository.existsById(teamId)) {
-            throw new ResourceNotFoundException("Team with ID " + teamId + " was not found.");
-        }
-        teamRepository.deleteById(teamId);
+        teamRepository.delete(findTeam(teamId));
+    }
+
+    private Team findTeam(Long teamId) {
+        return teamRepository.findById(teamId)
+                .orElseThrow(() -> new ResourceNotFoundException("Team with ID " + teamId + " was not found."));
     }
 }

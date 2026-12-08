@@ -1,9 +1,10 @@
 package com.leaguelinelite.backend.dto;
 
-import com.leaguelinelite.backend.model.League;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.List;
+
+import com.leaguelinelite.backend.model.League;
 
 public record LeagueResponse(
         Long id,
@@ -45,7 +46,7 @@ public record LeagueResponse(
                 league.getStartDate(),
                 league.getDescription(),
                 league.getCreatedAt(),
-                teams.size(),
+                teams.stream().filter(t -> "APPROVED".equals(t.status())).count(),
                 teams
         );
     }

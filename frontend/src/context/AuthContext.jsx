@@ -1,5 +1,4 @@
 import { createContext, useContext, useState } from 'react';
-import { loginUser } from '../api/leagueApi';
 import { loginUser, registerUser } from '../api/leagueApi';
 
 const STORAGE_KEY = 'll_lite_user';
