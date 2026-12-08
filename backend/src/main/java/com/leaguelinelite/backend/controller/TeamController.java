@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -80,6 +81,18 @@ public class TeamController {
     public TeamResponse rejectTeam(@PathVariable Long teamId) {
         Team team = findTeam(teamId);
         team.setStatus("REJECTED");
+        return TeamResponse.from(teamRepository.save(team));
+    }
+
+
+
+   @PatchMapping("/teams/{teamId}/result")
+    public TeamResponse recordResult(@PathVariable Long teamId, @RequestParam boolean won) {
+        Team team = findTeam(teamId);
+        if (!"APPROVED".equals(team.getStatus())) {
+            throw new BadRequestException("Only approved teams can have results.");
+        }
+        team.addResult(won);
         return TeamResponse.from(teamRepository.save(team));
     }
 

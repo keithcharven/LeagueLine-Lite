@@ -19,6 +19,6 @@ public record RegisterRequest(
         String password,
 
         @NotBlank(message = "Role is required")
-        @Pattern(regexp = "ORGANIZER|TEAM_MANAGER", message = "Role must be ORGANIZER or TEAM_MANAGER")
+        @Pattern(regexp = "ORGANIZER|TEAM_MANAGER|FAN", message = "Role must be ORGANIZER, TEAM_MANAGER or FAN")
         String role
 ) {}

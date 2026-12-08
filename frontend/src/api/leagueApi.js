@@ -53,3 +53,8 @@ export async function rejectTeam(teamId) {
   const { data } = await apiClient.patch(`/teams/${teamId}/reject`);
   return data;
 }
+
+export async function recordResult(teamId, won) {
+  const { data } = await apiClient.patch(`/teams/${teamId}/result`, null, { params: { won } });
+  return data;
+}

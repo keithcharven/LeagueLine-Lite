@@ -5,12 +5,14 @@ import {
   deleteLeague,
   deleteTeam,
   fetchLeagueById,
+  recordResult,
   registerTeam,
   rejectTeam,
 } from '../api/leagueApi';
 import { parseApiError } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { useBookmarks } from '../context/BookmarkContext';
+import StandingsTable from '../components/StandingsTable';
 import StatusBadge from '../components/StatusBadge';
 
 const TEAM_STATUS_COLORS = {
@@ -34,7 +36,7 @@ const withTeams = (league, teams) => ({
 export default function LeagueDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { isOrganizer } = useAuth();
+  const { user, isOrganizer } = useAuth();
   const { isSaved, toggleSave } = useBookmarks();
 
   const [league, setLeague] = useState(null);
@@ -140,7 +142,10 @@ export default function LeagueDetailPage() {
   }
 
   const saved = isSaved(league.id);
-  const teams = league.teams || [];
+  const isManager = user?.role === 'TEAM_MANAGER';
+  const teams = (league.teams || []).filter(
+    (t) => isOrganizer || isManager || t.status === 'APPROVED'
+  );
   const button = 'rounded-md border px-2.5 py-1 text-xs font-medium';
 
   return (
@@ -208,12 +213,22 @@ export default function LeagueDetailPage() {
         </div>
       </div>
 
+      {teamError && <p className="text-sm text-rose-300">{teamError}</p>}
+
+      <StandingsTable
+        teams={teams}
+        isOrganizer={isOrganizer}
+        onResult={(teamId, won) => handleReview(teamId, () => recordResult(teamId, won))}
+      />
+
       <div className="grid gap-6 lg:grid-cols-5">
-        <div className="rounded-xl border border-slate-800 bg-slate-900 p-6 lg:col-span-3">
-          <h2 className="text-lg font-bold text-white">Team Registrations ({teams.length})</h2>
+        <div className={`rounded-xl border border-slate-800 bg-slate-900 p-6 ${isManager ? 'lg:col-span-3' : 'lg:col-span-5'}`}>
+          <h2 className="text-lg font-bold text-white">
+            {isOrganizer || isManager ? 'Team Registrations' : 'Participating Teams'} ({teams.length})
+          </h2>
 
           {teams.length === 0 ? (
-            <p className="mt-4 text-sm text-slate-400">No teams registered yet.</p>
+            <p className="mt-4 text-sm text-slate-400">No teams to show yet.</p>
           ) : (
             <ul className="mt-4 divide-y divide-slate-800">
               {teams.map((team) => (
@@ -255,40 +270,41 @@ export default function LeagueDetailPage() {
           )}
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-slate-900 p-6 lg:col-span-2">
-          <h2 className="text-lg font-bold text-white">Register a Team</h2>
-          <p className="mt-1 text-xs text-slate-400">New teams need Organizer approval to join.</p>
+        {isManager && (
+          <div className="rounded-xl border border-slate-800 bg-slate-900 p-6 lg:col-span-2">
+            <h2 className="text-lg font-bold text-white">Register a Team</h2>
+            <p className="mt-1 text-xs text-slate-400">New teams need Organizer approval to join.</p>
 
-          {teamNotice && <p className="mt-4 text-xs text-amber-300">{teamNotice}</p>}
-          {teamError && <p className="mt-4 text-xs text-rose-300">{teamError}</p>}
+            {teamNotice && <p className="mt-4 text-xs text-amber-300">{teamNotice}</p>}
 
-          <form onSubmit={handleRegisterTeam} noValidate className="mt-4 space-y-4">
-            {FIELDS.map(({ key, label, placeholder }) => (
-              <div key={key}>
-                <label className="mb-1 block text-xs font-medium text-slate-300">{label}</label>
-                <input
-                  type="text"
-                  value={teamForm[key]}
-                  placeholder={placeholder}
-                  onChange={(e) => {
-                    const value = key === 'tag' ? e.target.value.toUpperCase() : e.target.value;
-                    setTeamForm((prev) => ({ ...prev, [key]: value }));
-                  }}
-                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
-                />
-                {teamFieldErrors[key] && <p className="mt-1 text-xs text-rose-400">{teamFieldErrors[key]}</p>}
-              </div>
-            ))}
+            <form onSubmit={handleRegisterTeam} noValidate className="mt-4 space-y-4">
+              {FIELDS.map(({ key, label, placeholder }) => (
+                <div key={key}>
+                  <label className="mb-1 block text-xs font-medium text-slate-300">{label}</label>
+                  <input
+                    type="text"
+                    value={teamForm[key]}
+                    placeholder={placeholder}
+                    onChange={(e) => {
+                      const value = key === 'tag' ? e.target.value.toUpperCase() : e.target.value;
+                      setTeamForm((prev) => ({ ...prev, [key]: value }));
+                    }}
+                    className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
+                  />
+                  {teamFieldErrors[key] && <p className="mt-1 text-xs text-rose-400">{teamFieldErrors[key]}</p>}
+                </div>
+              ))}
 
-            <button
-              type="submit"
-              disabled={submittingTeam}
-              className="w-full rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-500 disabled:opacity-50"
-            >
-              {submittingTeam ? 'Submitting...' : 'Request to Join'}
-            </button>
-          </form>
-        </div>
+              <button
+                type="submit"
+                disabled={submittingTeam}
+                className="w-full rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-500 disabled:opacity-50"
+              >
+                {submittingTeam ? 'Submitting...' : 'Request to Join'}
+              </button>
+            </form>
+          </div>
+        )}
       </div>
     </div>
   );

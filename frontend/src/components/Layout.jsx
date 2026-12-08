@@ -25,9 +25,25 @@ export default function Layout() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5">
           <div className="flex items-center gap-6">
             <Link to="/" className="flex items-center gap-2 text-lg font-extrabold tracking-tight text-white">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-sm font-black">
-                LL
-              </span>
+              <svg viewBox="0 0 32 32" className="h-9 w-9" aria-hidden="true">
+                {/* shield */}
+                <path
+                  d="M16 1 29 6v10c0 8-5.5 12.5-13 15C8.5 28.5 3 24 3 16V6Z"
+                  fill="#1d4ed8"
+                  stroke="#fbbf24"
+                  strokeWidth="2"
+                  strokeLinejoin="round"
+                />
+                {/* trophy */}
+                <path d="M11 9h10v4a5 5 0 0 1-10 0Z" fill="#fbbf24" />
+                <path
+                  d="M11 10H8.5c0 3 1.5 4.5 3.5 4.5M21 10h2.5c0 3-1.5 4.5-3.5 4.5"
+                  fill="none"
+                  stroke="#fbbf24"
+                  strokeWidth="1.5"
+                />
+                <path d="M15 17.5h2V21h3v2.5h-8V21h3Z" fill="#fbbf24" />
+              </svg>
               <span>
                 LeagueLine <span className="text-blue-400">Lite</span>
               </span>

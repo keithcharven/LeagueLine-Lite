@@ -1,7 +1,8 @@
 package com.leaguelinelite.backend.dto;
 
-import com.leaguelinelite.backend.model.Team;
 import java.time.OffsetDateTime;
+
+import com.leaguelinelite.backend.model.Team;
 
 public record TeamResponse(
         Long id,
@@ -10,7 +11,9 @@ public record TeamResponse(
         String tag,
         String captainName,
         String status,
-        OffsetDateTime createdAt
+        OffsetDateTime createdAt,
+        int wins,
+        int losses
 ) {
     public static TeamResponse from(Team team) {
         return new TeamResponse(
@@ -20,7 +23,9 @@ public record TeamResponse(
                 team.getTag(),
                 team.getCaptainName(),
                 team.getStatus(),
-                team.getCreatedAt()
+                team.getCreatedAt(),
+                team.getWins(),
+                team.getLosses()
         );
     }
 }

@@ -106,6 +106,7 @@ export default function RegisterPage() {
           >
             <option value="TEAM_MANAGER">Team Manager</option>
             <option value="ORGANIZER">Organizer</option>
+            <option value="FAN">Fan</option>
           </select>
           {fieldErrors.role && <p className="mt-1 text-xs text-rose-400">{fieldErrors.role}</p>}
         </div>

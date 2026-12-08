@@ -36,6 +36,16 @@ public class Team {
     @Column(name = "created_at", nullable = false, updatable = false)
     private OffsetDateTime createdAt;
 
+        @Column(nullable = false)
+    private int wins;
+
+    @Column(nullable = false)
+    private int losses;
+
+    public int getWins() { return wins; }
+    public int getLosses() { return losses; }
+    public void addResult(boolean won) { if (won) wins++; else losses++; }
+
     public Team() {}
 
     @PrePersist
