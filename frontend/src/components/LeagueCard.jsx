@@ -1,8 +1,10 @@
 import { Link } from 'react-router';
+import { useAuth } from '../context/AuthContext';
 import { useBookmarks } from '../context/BookmarkContext';
 import StatusBadge from './StatusBadge';
 
 export default function LeagueCard({ league }) {
+  const { user } = useAuth();
   const { isSaved, toggleSave } = useBookmarks();
   const saved = isSaved(league.id);
 
@@ -13,20 +15,20 @@ export default function LeagueCard({ league }) {
           <StatusBadge status={league.status} />
           <button
             type="button"
+            disabled={!user}
+            title={user ? '' : 'Sign in to save leagues'}
             onClick={() => toggleSave(league.id)}
-            className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
+            className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition disabled:cursor-not-allowed disabled:opacity-40 ${
               saved
                 ? 'border-blue-500/50 bg-blue-500/20 text-blue-300'
-                : 'border-slate-700 bg-slate-800/70 text-slate-400 hover:text-slate-200'
+                : 'border-slate-700 bg-slate-800/70 text-slate-400'
             }`}
           >
             {saved ? '★ Saved' : '☆ Save'}
           </button>
         </div>
 
-        <p className="text-xs font-medium uppercase tracking-wider text-blue-400">
-          {league.game}
-        </p>
+        <p className="text-xs font-medium uppercase tracking-wider text-blue-400">{league.game}</p>
         <h3 className="mt-1 text-lg font-bold text-white">{league.name}</h3>
         <p className="mt-2 line-clamp-2 text-sm text-slate-400">
           {league.description || 'No description provided.'}
@@ -41,9 +43,7 @@ export default function LeagueCard({ league }) {
           </div>
           <div>
             <p className="text-slate-500">Slots</p>
-            <p className="font-semibold text-slate-200">
-              {league.teamCount} / {league.maxTeams}
-            </p>
+            <p className="font-semibold text-slate-200">{league.teamCount} / {league.maxTeams}</p>
           </div>
           <div>
             <p className="text-slate-500">Start Date</p>

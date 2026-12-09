@@ -28,6 +28,9 @@ export default function LoginPage() {
     }
   };
 
+  const inputClass =
+    'w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none';
+
   return (
     <div className="mx-auto max-w-md rounded-xl border border-slate-800 bg-slate-900 p-7 shadow-xl">
       <p className="text-xs font-semibold uppercase tracking-widest text-blue-400">
@@ -35,7 +38,7 @@ export default function LoginPage() {
       </p>
       <h1 className="mt-1 text-2xl font-extrabold text-white">Sign in to LeagueLine Lite</h1>
       <p className="mt-1 text-sm text-slate-400">
-        Sign in as an Organizer to manage leagues, or as a Team Manager to test restricted routes.
+        Organizers manage leagues, and Team Managers request to join them.
       </p>
 
       {error && (
@@ -51,8 +54,8 @@ export default function LoginPage() {
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="organizer@leagueline.gg"
-            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
+            placeholder="you@example.com"
+            className={inputClass}
           />
         </div>
 
@@ -63,7 +66,7 @@ export default function LoginPage() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="••••••••"
-            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
+            className={inputClass}
           />
         </div>
 
@@ -75,32 +78,6 @@ export default function LoginPage() {
           {submitting ? 'Signing in...' : 'Sign In'}
         </button>
       </form>
-
-      <div className="mt-6 border-t border-slate-800 pt-4">
-        <p className="mb-2 text-xs font-medium text-slate-400">Quick-fill demo accounts:</p>
-        <div className="grid grid-cols-2 gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              setEmail('organizer@leagueline.gg');
-              setPassword('organizer123');
-            }}
-            className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs font-semibold text-blue-300 hover:border-blue-500"
-          >
-            Organizer
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setEmail('manager@leagueline.gg');
-              setPassword('manager123');
-            }}
-            className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs font-semibold text-slate-300 hover:border-slate-500"
-          >
-            Team Manager
-          </button>
-        </div>
-      </div>
 
       <p className="mt-5 text-center text-xs text-slate-400">
         Don&apos;t have an account?{' '}
