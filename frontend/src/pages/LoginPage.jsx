@@ -32,7 +32,21 @@ export default function LoginPage() {
   };
 
   const inputClass =
+<<<<<<< HEAD
     'w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-white focus:border-blue-500 focus:outline-none';
+=======
+    'w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none';
+
+  return (
+    <div className="mx-auto max-w-md rounded-xl border border-slate-800 bg-slate-900 p-7 shadow-xl">
+      <p className="text-xs font-semibold uppercase tracking-widest text-blue-400">
+        Role-Based Access
+      </p>
+      <h1 className="mt-1 text-2xl font-extrabold text-white">Sign in to LeagueLine Lite</h1>
+      <p className="mt-1 text-sm text-slate-400">
+        Organizers manage leagues, and Team Managers request to join them.
+      </p>
+>>>>>>> origin/main
 
   return (
     <AuthShell
@@ -78,8 +92,13 @@ export default function LoginPage() {
         </button>
       </form>
 
+<<<<<<< HEAD
       <p className="mt-6 text-center text-xs text-slate-400">
         New here?{' '}
+=======
+      <p className="mt-5 text-center text-xs text-slate-400">
+        Don&apos;t have an account?{' '}
+>>>>>>> origin/main
         <Link to="/register" className="font-semibold text-blue-400 hover:underline">
           Create an account
         </Link>

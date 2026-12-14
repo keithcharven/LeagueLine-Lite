@@ -1,30 +1,36 @@
 import { createContext, useContext, useEffect, useState } from 'react';
+import { useAuth } from './AuthContext';
 
-const STORAGE_KEY = 'll_lite_saved_ids';
+const STORAGE_KEY = 'll_lite_saved_by_user';
 const BookmarkContext = createContext(null);
 
-function loadSavedIds() {
+function loadAll() {
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    return saved ? JSON.parse(saved) : [];
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
   } catch {
-    return [];
+    return {};
   }
 }
 
 export function BookmarkProvider({ children }) {
-  const [savedIds, setSavedIds] = useState(loadSavedIds);
+  const { user } = useAuth();
+  const [savedByUser, setSavedByUser] = useState(loadAll);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(savedIds));
-  }, [savedIds]);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(savedByUser));
+  }, [savedByUser]);
+
+  const savedIds = user ? savedByUser[user.email] || [] : [];
 
   const toggleSave = (leagueId) => {
-    setSavedIds((prev) =>
-      prev.includes(leagueId)
-        ? prev.filter((id) => id !== leagueId)
-        : [...prev, leagueId]
-    );
+    if (!user) return;
+    setSavedByUser((prev) => {
+      const mine = prev[user.email] || [];
+      const next = mine.includes(leagueId)
+        ? mine.filter((id) => id !== leagueId)
+        : [...mine, leagueId];
+      return { ...prev, [user.email]: next };
+    });
   };
 
   const isSaved = (leagueId) => savedIds.includes(leagueId);

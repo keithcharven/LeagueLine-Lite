@@ -170,6 +170,7 @@ export default function LeagueDetailPage() {
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
+              disabled={!user}
               onClick={() => toggleSave(league.id)}
               className="rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-sm font-medium text-slate-300"
             >
@@ -213,7 +214,7 @@ export default function LeagueDetailPage() {
         </div>
       </div>
 
-      {teamError && <p className="text-sm text-rose-300">{teamError}</p>}
+      {isOrganizer && teamError && <p className="text-sm text-rose-300">{teamError}</p>}
 
       <StandingsTable
         teams={teams}
@@ -294,6 +295,12 @@ export default function LeagueDetailPage() {
                   {teamFieldErrors[key] && <p className="mt-1 text-xs text-rose-400">{teamFieldErrors[key]}</p>}
                 </div>
               ))}
+
+              {teamError && (
+                <div className="rounded-lg border border-rose-500/40 bg-rose-950/40 px-3 py-2.5 text-xs text-rose-300">
+                  {teamError}
+                </div>
+              )}
 
               <button
                 type="submit"
