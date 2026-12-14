@@ -10,17 +10,23 @@ import LoginPage from './pages/LoginPage';
 import NotFoundPage from './pages/NotFoundPage';
 import RegisterPage from './pages/RegisterPage';
 
-
 export default function App() {
   return (
     <AuthProvider>
       <BookmarkProvider>
         <BrowserRouter>
           <Routes>
-            <Route element={<Layout />}>
+            <Route path="login" element={<LoginPage />} />
+            <Route path="register" element={<RegisterPage />} />
+
+            <Route
+              element={
+                <ProtectedRoute>
+                  <Layout />
+                </ProtectedRoute>
+              }
+            >
               <Route index element={<LeaguesPage />} />
-              <Route path="login" element={<LoginPage />} />
-              <Route path="register" element={<RegisterPage/>} />
               <Route path="leagues/:id" element={<LeagueDetailPage />} />
 
               <Route
