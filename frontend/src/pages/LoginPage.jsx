@@ -1,18 +1,21 @@
 import { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router';
+import { Link, Navigate, useNavigate } from 'react-router';
 import { useAuth } from '../context/AuthContext';
 import { parseApiError } from '../api/client';
+import AuthShell from '../components/AuthShell';
 
 export default function LoginPage() {
-  const { login } = useAuth();
+  const { login, isAuthenticated } = useAuth();
   const navigate = useNavigate();
-  const location = useLocation();
-  const redirectTo = location.state?.from || '/';
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(null);
+
+  if (isAuthenticated && !submitting) {
+    return <Navigate to="/" replace />;
+  }
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -20,7 +23,7 @@ export default function LoginPage() {
     setError(null);
     try {
       await login(email, password);
-      navigate(redirectTo, { replace: true });
+      navigate('/', { replace: true });
     } catch (err) {
       setError(parseApiError(err).message);
     } finally {
@@ -29,6 +32,9 @@ export default function LoginPage() {
   };
 
   const inputClass =
+<<<<<<< HEAD
+    'w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-white focus:border-blue-500 focus:outline-none';
+=======
     'w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none';
 
   return (
@@ -40,14 +46,21 @@ export default function LoginPage() {
       <p className="mt-1 text-sm text-slate-400">
         Organizers manage leagues, and Team Managers request to join them.
       </p>
+>>>>>>> origin/main
 
+  return (
+    <AuthShell
+      eyebrow="Welcome back"
+      title="Sign in"
+      subtitle="Sign in to browse leagues, manage teams and follow standings."
+    >
       {error && (
         <div className="mt-4 rounded-lg border border-rose-500/40 bg-rose-950/40 px-3.5 py-2.5 text-sm text-rose-300">
           {error}
         </div>
       )}
 
-      <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-4">
+      <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
         <div>
           <label className="mb-1 block text-xs font-medium text-slate-300">Email</label>
           <input
@@ -79,12 +92,17 @@ export default function LoginPage() {
         </button>
       </form>
 
+<<<<<<< HEAD
+      <p className="mt-6 text-center text-xs text-slate-400">
+        New here?{' '}
+=======
       <p className="mt-5 text-center text-xs text-slate-400">
         Don&apos;t have an account?{' '}
+>>>>>>> origin/main
         <Link to="/register" className="font-semibold text-blue-400 hover:underline">
-          Create one
+          Create an account
         </Link>
       </p>
-    </div>
+    </AuthShell>
   );
 }

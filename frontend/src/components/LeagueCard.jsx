@@ -55,7 +55,7 @@ export default function LeagueCard({ league }) {
           to={`/leagues/${league.id}`}
           className="block w-full rounded-lg bg-blue-600 px-4 py-2 text-center text-sm font-semibold text-white transition hover:bg-blue-500"
         >
-          View Details &amp; Roster
+          {user?.role === 'FAN' ? 'View Details' : 'View Details & Roster'}
         </Link>
       </div>
     </article>
