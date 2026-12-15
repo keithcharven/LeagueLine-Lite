@@ -102,7 +102,6 @@ export default function RegisterPage() {
         </div>
 
         <div>
-<<<<<<< HEAD
           <label className="mb-1 block text-xs font-medium text-slate-300">I am a...</label>
           <div className="grid grid-cols-3 gap-2">
             {ROLES.map((role) => (
@@ -121,18 +120,6 @@ export default function RegisterPage() {
               </button>
             ))}
           </div>
-=======
-          <label className="mb-1 block text-xs font-medium text-slate-300">Account Role</label>
-          <select
-            name="role"
-            value={form.role}
-            onChange={handleChange}
-            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
-          >
-            <option value="TEAM_MANAGER">Team Manager</option>
-            <option value="ORGANIZER">Organizer</option>
-          </select>
->>>>>>> origin/main
           {fieldErrors.role && <p className="mt-1 text-xs text-rose-400">{fieldErrors.role}</p>}
         </div>
 
